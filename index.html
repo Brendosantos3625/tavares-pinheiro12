@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços Front-end & Back-end</title>
+  <style>
+    :root {
+      --primaria: #0077ff;
+      --secundaria: #ff6600;
+      --claro: #f9f9f9;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--claro);
+      color: #333;
+    }
+
+    header {
+      background: var(--primaria);
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://picsum.photos/1600/600?tech') no-repeat center/cover;
+      color: white;
+      padding: 100px 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .hero .btn {
+      background: var(--secundaria);
+      padding: 14px 26px;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .hero .btn:hover {
+      background: #e65500;
+    }
+
+    /* PLANOS */
+    .planos {
+      background: white;
+    }
+
+    .planos h2 {
+      margin-bottom: 30px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 14px;
+      box-shadow: 0px 6px 14px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      color: var(--primaria);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .preco {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--secundaria);
+      margin: 10px 0 25px 0;
+      display: block;
+    }
+
+    .btn-plano {
+      padding: 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+      background: var(--primaria);
+      transition: 0.3s;
+      margin-top: auto;
+    }
+
+    .btn-plano:hover {
+      background: var(--secundaria);
+    }
+
+    .destaque {
+      border: 3px solid var(--secundaria);
+      transform: scale(1.05);
+    }
+
+    .destaque h3::after {
+      content: " ★ Recomendado";
+      color: var(--secundaria);
+      font-size: 0.9rem;
+    }
+
+    /* ORÇAMENTO */
+    .orcamento {
+      background: var(--claro);
+      padding: 60px 20px;
+    }
+
+    .orcamento h2 {
+      margin-bottom: 20px;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0px 6px 14px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .resultado {
+      text-align: center;
+    }
+
+    .resultado h3 {
+      margin-bottom: 20px;
+    }
+
+    .botoes-orcamento {
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .botoes-orcamento .btn {
+      padding: 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      display: block;
+    }
+
+    .whatsapp {
+      background: #25d366;
+      color: white;
+    }
+
+    .whatsapp:hover {
+      background: #1ebe5b;
+    }
+
+    .email {
+      background: var(--primaria);
+      color: white;
+    }
+
+    .email:hover {
+      background: #005fcc;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 { font-size: 1.8rem; }
+      .hero p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tavares Pinheiro TI</h1>
+    <nav>
+      <a href="#planos">Planos</a>
+      <a href="#orcamento">Orçamento</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Sites Profissionais e Modernos</h2>
+    <p>Criação de sites com foco em Front-end, Back-end, WordPress e Figma</p>
+    <a href="#planos" class="btn">Ver Planos</a>
+  </section>
+
+  <!-- PLANOS -->
+  <section id="planos" class="planos">
+    <h2>Nossos Planos</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Básico</h3>
+        <p>Site institucional simples, ideal para pequenas empresas.</p>
+        <span class="preco">R$ 800</span>
+        <a href="#orcamento" class="btn-plano">Escolher Plano</a>
+      </div>
+      <div class="card destaque">
+        <h3>Profissional</h3>
+        <p>Mais recursos, integrações e personalização completa.</p>
+        <span class="preco">R$ 1.500</span>
+        <a href="#orcamento" class="btn-plano">Escolher Plano</a>
+      </div>
+      <div class="card">
+        <h3>Premium</h3>
+        <p>Solução avançada com e-commerce, SEO e suporte premium.</p>
+        <span class="preco">R$ 3.000</span>
+        <a href="#orcamento" class="btn-plano">Escolher Plano</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORÇAMENTO -->
+  <section id="orcamento" class="orcamento">
+    <h2>Solicitar Orçamento</h2>
+    <form id="form-orcamento">
+      <label for="servico">Serviço</label>
+      <select id="servico">
+        <option value="800">Site Básico - R$ 800</option>
+        <option value="1500">Site Profissional - R$ 1500</option>
+        <option value="3000">Site Premium - R$ 3000</option>
+      </select>
+
+      <label for="prazo">Prazo (em dias)</label>
+      <input type="number" id="prazo" value="30" min="7">
+
+      <div class="resultado">
+        <h3>Total: <span id="total">R$ 800</span></h3>
+        <div class="botoes-orcamento">
+          <a id="enviar-whatsapp" href="#" target="_blank" class="btn whatsapp">Enviar Orçamento por WhatsApp</a>
+         
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <footer id="contato">
+    <p>© 2025 Agência de Desenvolvimento - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    const servico = document.getElementById('servico');
+    const prazo = document.getElementById('prazo');
+    const total = document.getElementById('total');
+    const enviarWhatsApp = document.getElementById('enviar-whatsapp');
+    const enviarEmail = document.getElementById('enviar-email');
+
+    function calcular() {
+      let preco = parseFloat(servico.value);
+      let dias = parseInt(prazo.value);
+
+      if (dias < 15) preco *= 1.2; // acréscimo por urgência
+
+      total.textContent = "R$ " + preco.toFixed(2);
+
+      const mensagem = `Olá! Gostaria de solicitar um orçamento.\n\nServiço: ${servico.options[servico.selectedIndex].text}\nPrazo: ${dias} dias\nTotal: R$ ${preco.toFixed(2)}`;
+
+      enviarWhatsApp.href = `https://wa.me/5561982112344?text=${encodeURIComponent(mensagem)}`;
+      enviarEmail.href = `mailto:brendosstavares604@gmail.com.com?subject=Orçamento&body=${encodeURIComponent(mensagem)}`;
+    }
+
+    servico.addEventListener('change', calcular);
+    prazo.addEventListener('input', calcular);
+    window.onload = calcular;
+  </script>
+</body>
+</html>
